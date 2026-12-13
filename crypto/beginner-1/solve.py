@@ -1,0 +1,9 @@
+from pwn import xor
+
+f = '30271c2f2321c0a06bfeb8f64df0ca072b048fe963e8fe6ebef261'
+g = 'e22d18f0944acef036f8554431459300fd24c2d9512c7a6908d3bc'
+e = '853b7fade802600f05369fed11866d69a57f1f5971afd668fa4da0'
+
+temp = xor(bytes.fromhex(f), bytes.fromhex(g))
+temp = xor(temp, bytes.fromhex(e))
+print(temp.decode())
