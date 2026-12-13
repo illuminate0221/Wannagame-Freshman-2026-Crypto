@@ -1,5 +1,5 @@
 ## Tóm tắt đề bài
-Đề bài cho chúng ta một `FLAG` đang ở dạng byte có độ dài `n`. Sau đó tạo ra `b`, `c`, `d` lần lượt là các byte có giá trị random và độ dài bằng với `n`.
+Đề bài cho chúng ta một `FLAG` đang ở dạng byte có độ dài `n`. Sau đó tạo ra `b`, `d`, `e` lần lượt là các byte có giá trị random và độ dài bằng với `n`.
 Từ file `chall.py`, ta biết được những thứ sau: 
 
 
