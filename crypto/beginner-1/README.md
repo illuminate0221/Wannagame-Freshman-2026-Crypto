@@ -1,3 +1,4 @@
+# Beginner 1
 ## Tóm tắt đề bài
 Đây là một bài vận dụng một số tính chất của phép `XOR` để giải. Đề bài cho chúng ta một `FLAG` đang ở dạng `byte` có độ dài `n`. Sau đó tạo ra `b`, `d`, `e` lần lượt là các byte có giá trị random và độ dài bằng với `n`.
 
