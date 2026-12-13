@@ -4,7 +4,7 @@
 Từ file `chall.py`, ta biết được những thứ sau: 
 
 \begin{cases}
-a = FLAG \oplus b\\
+a = \text{FLAG} \oplus b\\
 c = d \oplus e\\
 f = a \oplus c\\
 g = b \oplus d
