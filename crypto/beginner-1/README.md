@@ -3,12 +3,10 @@
 
 Từ file `chall.py`, ta biết được những thứ sau: 
 
-\begin{cases}
-a = \text{FLAG} \oplus b\\
-c = d \oplus e\\
-f = a \oplus c\\
-g = b \oplus d
-\end{cases}
+- `a = FLAG xor b`
+- `c = d xor e`
+- `f = a xor c`
+- `g = b xor d`
 
 ## Ý tưởng giải 
 Output đã cho ta 3 giá trị là `f`, `g` và `e` đang ở dạng `hex`. Đầu tiên ta chuyển chúng về dạng `byte`, sau đó dựa vào các tính chất của phép `XOR`, ta thử biến đổi biểu thức để tìm ra được `FLAG`. Trong bài này sử dụng phép kết hợp là `(a xor b) xor c = a xor (b xor c)` và phép triệt tiêu `a xor a = 0`.
