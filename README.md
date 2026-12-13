@@ -1,1 +1,1 @@
-# Wannagame-Freshman-2026
+# Wannagame Freshman 2026 (Crypto)
