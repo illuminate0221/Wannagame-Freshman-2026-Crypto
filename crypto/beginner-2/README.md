@@ -15,13 +15,27 @@
             ct.append(n)
 ```
 
-Trong đoạn code trên, `e` được sinh ra random, `n = a^e mod p`. Nếu kí tự `b` trong `pt` là `1` thì `ct` sẽ chèn vào giá trị là `n`
+Trong đoạn code trên, `e` được sinh ra random, và $n \equiv a^e \pmod{p}$. Nếu kí tự `b` trong `pt` là `1` thì `ct` sẽ chèn vào giá trị là `n`
 , ngược lại thì chèn `-n mod p` hay `p - n`.
 
 ## Ý tưởng giải
 Câu hỏi đặt ra là khi ta biết được mảng `ct`, có cách nào tìm ra được `FLAG` không. 
 
-Ta để ý là `p = 16535112829756995787` và `p mod 4 = 3`, như vậy thì phải có tính chất nào đó liên quan đến `p` trong bài này.
+Ta để ý là `p = 16535112829756995787` và $p \equiv 3 \pmod{4}$, như vậy thì phải có tính chất nào đó liên quan đến `p` trong bài này.
 Và keyword cho bài này là **Quadratic residue** hay **Thặng dư bậc hai**. 
 
-Định lý Pythagore là $a^2 + b^2 = c^2$ trong tam giác vuông.
+Ta kiểm tra, thấy được rằng là $a^\frac{p - 1}{2} \equiv 1 \pmod{p}$, như vậy `a` là thặng dư bậc hai modulo `p`.
+
+Và ta có $(-a) ^ \frac{p - 1}{2} \equiv -1 \pmod{p}$
+
+Do đó $(\pm a^e) ^ \frac{p - 1}{2} \equiv \pm 1 \pmod{p}$
+
+Và bây giờ, ta chỉ cần kiểm tra xem với mỗi số `n` của mảng `ct`, nếu:
+- $n ^ \frac{p - 1}{2} \equiv 1 \pmod{p}$ thì đó là kí tự `1`
+- $n ^ \frac{p - 1}{2} \equiv -1 \pmod{p}$ hay $\equiv p - 1 \pmod{p}$ thì đó là kí tự `0`
+
+**Note:** Do $n \equiv a^e \pmod{p}$
+
+Từ đây, ta ghép tất cả các kí tự `0` và `1` vừa tìm được lại, sau đó chuyển về hệ thập thâp, cuối cùng đổi ngược sang `byte` là ra được `FLAG`.
+
+Flag: `W1{g00d_b0y_1s_4l1v3}`
