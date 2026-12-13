@@ -1,3 +1,4 @@
+# Beginner 2
 ## Tóm tắt đề bài
 Đây là một bài sử dụng kiến thức liên quan đến **toán học mô-đun (modular arithmetic)**. Ta cùng phân tích một chút về đề bài.
 
